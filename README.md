@@ -1,7 +1,7 @@
-![Version](https://img.shields.io/badge/version-0.1.0-green)
-[![Manual](https://img.shields.io/badge/docs-manual.pdf-orange)](https://github.com/AprilGrimoire/party/blob/main/docs/manual.pdf)
-[![Typst Universe](https://img.shields.io/badge/Typst-Universe-239dad)](https://typst.app/universe/package/party/)
-[![Repo](https://img.shields.io/badge/GitHub-repo-444)](https://github.com/AprilGrimoire/party)
+![Package version 0.1.0](https://img.shields.io/badge/version-0.1.0-green)
+[![Documentation manual PDF](https://img.shields.io/badge/docs-manual.pdf-orange)](https://github.com/AprilGrimoire/party/blob/v0.1.0/docs/manual.pdf)
+[![Typst Universe package page](https://img.shields.io/badge/Typst-Universe-239dad)](https://typst.app/universe/package/party/)
+[![GitHub repository](https://img.shields.io/badge/GitHub-repo-444)](https://github.com/AprilGrimoire/party)
 
 # party
 
@@ -11,7 +11,7 @@ A [Typst](https://typst.app/) package for declaring and referencing named parts 
 
 Two theorems or solutions can each declare a part with the same key (such as `<weakness>`). Writing `@first[@weakness]` links directly to that item inside `<first>` (e.g. **Solution 1(B)**)—even before `<first>` has been declared—while `@first[local,@weakness]` and `#part-ref(<weakness>)` print just the linked marker **(B)**. `party` works out of the box with `ctheorems`, `great-theorems`, and custom theorem environments in both paged and HTML targets.
 
-See the [manual](https://github.com/AprilGrimoire/party/blob/main/docs/manual.pdf) ([Typst source](https://github.com/AprilGrimoire/party/blob/main/docs/manual.typ)) for full documentation and function reference, or view the [Algebraic Geometry theorem & proof example](https://github.com/AprilGrimoire/party/blob/main/examples/algebraic-geometry.pdf) ([Typst source](https://github.com/AprilGrimoire/party/blob/main/examples/algebraic-geometry.typ)).
+See the [manual](https://github.com/AprilGrimoire/party/blob/v0.1.0/docs/manual.pdf) ([Typst source](https://github.com/AprilGrimoire/party/blob/v0.1.0/docs/manual.typ)) for full documentation and function reference, or view the [Algebraic Geometry theorem & proof example](https://github.com/AprilGrimoire/party/blob/v0.1.0/examples/algebraic-geometry.pdf) ([Typst source](https://github.com/AprilGrimoire/party/blob/v0.1.0/examples/algebraic-geometry.typ)).
 
 To get started, import `party` with:
 
@@ -56,7 +56,7 @@ The last line prints **Compare Solution 1(B) with Solution 2(A).** Each link goe
 
 ### Algebraic Geometry theorem and proof
 
-See [`examples/algebraic-geometry.pdf`](https://github.com/AprilGrimoire/party/blob/main/examples/algebraic-geometry.pdf) ([`examples/algebraic-geometry.typ`](https://github.com/AprilGrimoire/party/blob/main/examples/algebraic-geometry.typ)) for a complete single-page Algebraic Geometry showcase establishing the degree thresholds ($d \ge 2g - 1$, $d \ge 2g$, and $d \ge 2g + 1$) for a line bundle $\mathcal{L} \in \mathrm{Pic}(C)$ on a smooth projective curve $C$ of genus $g$. It demonstrates:
+See [`examples/algebraic-geometry.pdf`](https://github.com/AprilGrimoire/party/blob/v0.1.0/examples/algebraic-geometry.pdf) ([`examples/algebraic-geometry.typ`](https://github.com/AprilGrimoire/party/blob/v0.1.0/examples/algebraic-geometry.typ)) for a complete single-page Algebraic Geometry showcase establishing the degree thresholds ($d \ge 2g - 1$, $d \ge 2g$, and $d \ge 2g + 1$) for a line bundle $\mathcal{L} \in \mathrm{Pic}(C)$ on a smooth projective curve $C$ of genus $g$. It demonstrates:
 
 - Internal cross-references between parts of the theorem statement via `#part-ref(<vanishing>)` and `#part-ref(<base-point-free>)`.
 - Step-by-step marker-only links **(a)**, **(b)**, and **(c)** inside the proof via `@curve-bundles[local,@vanishing]`, `@curve-bundles[local,@base-point-free]`, and `@curve-bundles[local,@very-ample]`.
