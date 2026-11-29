@@ -3,14 +3,26 @@
 #let frames = state("party:frames", ((owner: none, item: none),))
 #let pop(stack) = stack.slice(0, -1)
 
+#let as-key(key) = {
+  assert(type(key) in (label, str), message: "A part key must be a label or a string.")
+  label(str(key))
+}
+
+// A private function identifies these records even when other metadata contains the same key.
+#let key-record(key) = (key-record, key)
+
+/// Give the current item a private key within its enclosing theorem.
+#let part-label(key) = metadata(key-record(as-key(key)))
+
 // The link destination belongs to an invisible anchor at the start of the item.
 #let anchor(marker) = context {
   let target = (marker: marker, dest: here())
   frames.update(stack => stack + ((owner: stack.last().owner, item: target),))
 }
 
-/// Each positional content argument is one item.
+/// Each positional content argument is one item. Only part-label registers a part key.
 #let items(..args, numbering: none, start: auto, end-par: true) = context {
+  assert(args.named() == (:), message: "Pass each part as a positional content block. Use part-label(key) inside it to name it.")
   let parts = args.pos()
   assert(parts.all(part => type(part) == content), message: "Each part must be a content block.")
   let pattern = if numbering in (none, auto) { enum.numbering } else { numbering }
@@ -48,7 +60,8 @@
 #let list = items
 
 #let find-item(scope, key, parent-name: none) = {
-  let candidates = query(selector(key).within(scope))
+  let private-key = metadata.where(value: key-record(key))
+  let candidates = query(private-key.within(scope))
   let matches = candidates.map(hit => frames.at(hit.location()).last())
     .filter(frame => frame.owner == scope and frame.item != none)
     .dedup(key: frame => frame.item.dest)

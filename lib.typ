@@ -1,1 +1,1 @@
-#import "src/parts.typ": items, list, rules
+#import "src/parts.typ": items, list, part-label, rules
