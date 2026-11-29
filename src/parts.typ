@@ -80,8 +80,8 @@
   }
 }
 
-#let part-link(target, parent: none, format: format-part) = {
-  let body = {
+#let part-link(target, parent: none, format: format-part, local: false) = {
+  let body = if local { target.marker } else {
     // Keep the theorem package's reference text inside the link to the item.
     show link: it => it.body
     format(ref(parent), target.marker)
@@ -89,7 +89,14 @@
   link(target.dest, body)
 }
 
-/// Enable @parent[@key] for the selected parents.
+/// Link to a part of the current parent, using just its printed marker.
+#let part-ref(key) = context {
+  let owner = frames.get().last().owner
+  assert(owner != none, message: "A local part-ref must be inside a registered parent.")
+  part-link(find-item(owner, as-key(key)), local: true)
+}
+
+/// Enable @parent[@key] and @parent[local,@key] for the selected parents.
 #let rules(parents, body, format: format-part) = {
   let parents = selector(parents)
   show parents: parent => {
@@ -104,11 +111,19 @@
     if r.element == none or query(parents.and(r.element.location())) == () {
       return r
     }
+    let local = false
+    if child.func() == [].func() {
+      let pieces = child.children.filter(piece => piece != [ ])
+      if pieces.len() == 2 and pieces.first() == [local,] {
+        local = true
+        child = pieces.last()
+      }
+    }
     if child.func() != ref or child != ref(child.target) {
       return ref(r.target, form: r.form, supplement: auto) + r.supplement
     }
     let target = find-item(r.element.location(), child.target, parent-name: r.target)
-    part-link(target, parent: r.target, format: format)
+    part-link(target, parent: r.target, format: format, local: local)
   }
   body
 }
