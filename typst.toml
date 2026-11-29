@@ -1,0 +1,7 @@
+[package]
+name = "party"
+version = "0.1.0"
+entrypoint = "lib.typ"
+compiler = "0.15.1"
+description = "Refer to a named part of a theorem with @theorem[@part]."
+repository = "https://github.com/AprilGrimoire/party"
